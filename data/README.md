@@ -1,7 +1,8 @@
 # data/ — Datos para alimentar los modelos
 
-Las fotos **no se suben al repositorio** (solo hay una muestra). Cada quien guarda sus datos en
-local dentro de estas carpetas, siguiendo la misma estructura.
+Esta carpeta está **vacía en el repositorio**: las fotos de rostros no se suben (todo lo que pongas aquí queda
+ignorado por `.gitignore`). Cada quien guarda sus datos en local dentro de estas carpetas, con esta estructura.
+No hace falta crearlas a mano: los scripts las crean la primera vez y avisan qué poner en cada una.
 
 ```txt
 data/

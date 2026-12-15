@@ -34,7 +34,7 @@ reconoce a 5 estudiantes y debe reentrenarse con el dataset completo (ver [`trai
 
 ```txt
 dfacescan/
-├── data/            Datos para alimentar los modelos (no se suben; solo hay una muestra) → data/README.md
+├── data/            Datos para alimentar los modelos (vacía en el repo; cada quien pone sus fotos) → data/README.md
 ├── create_data/     1. Recorta rostros de las fotos originales                         → create_data/README.md
 ├── training/        2. Genera embeddings y entrena el clasificador                       → training/README.md
 ├── models/          Modelo entrenado (face_classifier.pkl, label_encoder.pkl, informe)   → models/README.md

@@ -2,8 +2,8 @@
 
 Aquí quedan las pruebas que llevaron a la versión final (`create_data/`, `training/`, `inference/`).
 **No hace falta para usar el sistema.** Se conservan el código y los notebooks, pero sus datos se
-redujeron a una muestra (ver [`docs/DATA.md`](../docs/DATA.md)), así que la mayoría **no corre tal cual**:
-primero hay que crear las carpetas y poner las imágenes que se indican abajo.
+quitaron o se redujeron a unas pocas imágenes públicas (ver [`docs/DATA.md`](../docs/DATA.md)), así que la mayoría
+**no corre tal cual**: primero hay que crear las carpetas y poner las imágenes que se indican abajo.
 
 Todas las carpetas de datos, pruebas y resultados de `experiments/` están en `.gitignore`.
 
@@ -40,13 +40,13 @@ Todos los notebooks usan rutas `./data/...` relativas a `experiments/face-recogn
 
 ```txt
 experiments/face-recognition/data/
-├── classroom/
+├── classroom/                                     ← vacía en el repo: todas las fotos de estudiantes se quitaron
 │   ├── ref/<apellido-nombre>/img-00.png ...      ← fotos de referencia de cada estudiante (CREAR)
 │   ├── ref-standard/<apellido-nombre>/img-00.png ← generadas con create_data/ref_data.py (CREAR o generar)
 │   ├── rawdata/s1/*.png                           ← fotos del salón, sesión 1 (CREAR)
 │   ├── rawdata/s2/recording_<fecha>/frame-NNN.jpg ← frames de video del salón, sesión 2 (CREAR)
 │   └── test/vd/frame-NNN.jpg, test/*.jpg          ← imágenes de prueba (CREAR)
-├── scarlett-johansson/ref/img-ref-NN.png, test/img-NN.png   ← prueba con una persona pública (CREAR)
+├── scarlett-johansson/ref/img-ref-NN.png, test/img-NN.png   ← prueba con una persona pública (quedan 3 + 3 imágenes)
 └── random/img-00.png                                         ← (test-report.ipynb)
 ```
 
