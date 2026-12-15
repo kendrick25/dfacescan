@@ -1,0 +1,11 @@
+# Python 3.10 (probado con 3.10.15)
+deepface==0.0.93
+retina-face==0.0.17
+tensorflow==2.10.1        # sin GPU puedes cambiarla por: tensorflow-cpu==2.10.1
+opencv-python==4.10.0.84
+numpy==1.26.4
+scikit-learn
+scipy
+matplotlib
+imutils
+joblib

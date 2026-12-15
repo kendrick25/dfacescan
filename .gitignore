@@ -1,5 +1,48 @@
-\myenv
+# ============================================================
+#  Imágenes de rostros: NO se suben al repositorio (repo público)
+#  Las muestras que ya están versionadas siguen en el repo; todo
+#  archivo NUEVO en estas carpetas queda ignorado.
+#  Ver data/README.md y docs/DATA.md
+# ============================================================
 
-\myenv2
+# --- Datos con los que se alimentan los modelos ---
+data/raw/*
+data/faces/*
+data/ref/*
+data/ref-standard/*
+!data/README.md
 
-PruebasLibrerias/ImagenProcesada/boxed_image.jpg
+# --- Imágenes de prueba (entrada) y resultados (salida) de la inferencia ---
+inference/test/*
+inference/result/
+
+# --- Intermedios y reportes regenerables del entrenamiento ---
+models/embeddings.npy
+models/labels.npy
+
+# --- Experimentos: datos, pruebas y resultados ---
+experiments/**/data/
+experiments/**/results/
+experiments/**/result/
+experiments/**/Resultados/
+experiments/**/output/
+experiments/**/processed-images/
+experiments/face-detection/minidataset/*.jpg
+experiments/face-detection/sampledata/
+experiments/face-detection/testdataset/grid_*.png
+experiments/folders_test/img-prueba/
+experiments/**/*.mp4
+experiments/**/*.avi
+experiments/**/*.pt
+experiments/folders_test/PruebaUnion/ModelFaceFrontalData2024.xml
+
+# --- Entornos y cachés ---
+myenv/
+myenv2/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
