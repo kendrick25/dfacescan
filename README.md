@@ -1,8 +1,32 @@
 # dfacescan — Reconocimiento facial para asistencia autónoma
 
-Sistema que identifica a los estudiantes presentes en fotos del salón para registrar la asistencia.
-Detecta las caras con **RetinaFace**, las convierte en vectores con **FaceNet512** (vía DeepFace) y un
-**RandomForest** decide a quién pertenece cada cara.
+**dfacescan** es un sistema de inteligencia artificial que toma lista de forma automática: a partir de
+una foto o un frame de video del salón de clases, detecta todas las caras presentes, reconoce a qué
+estudiante pertenece cada una y marca como *desconocido* a quien no está registrado.
+
+### ¿Cómo funciona?
+
+1. **Detección:** RetinaFace localiza cada rostro en la imagen, incluso en fotos grupales con caras pequeñas.
+2. **Representación:** FaceNet512 (vía DeepFace) convierte cada rostro en un vector de 512 números (*embedding*)
+   que resume sus rasgos.
+3. **Reconocimiento:** un clasificador RandomForest, entrenado con fotos de los estudiantes del curso, decide a quién
+   pertenece cada embedding. Si la confianza es baja, el rostro se marca como desconocido.
+4. **Resultado:** se genera una imagen con cada rostro enmarcado (verde = reconocido con su nombre, rojo = desconocido)
+   y el listado por consola.
+
+### Características
+
+- Reconoce a varias personas en una sola imagen.
+- Agregar un estudiante nuevo solo requiere sus fotos y volver a entrenar (minutos, no días): FaceNet512 ya viene
+  preentrenado y solo se entrena el clasificador.
+- Umbrales de confianza configurables para equilibrar falsos positivos y rostros desconocidos.
+- Incluye la investigación previa: comparación de detectores (Haar Cascades, MTCNN, RetinaFace, DSFD, YOLOv8)
+  y pruebas de reconocimiento por similitud en `experiments/`.
+
+### Estado
+
+Versión funcional del pipeline completo (preparar datos → entrenar → reconocer). El modelo incluido en `models/`
+reconoce a 5 estudiantes y debe reentrenarse con el dataset completo (ver [`training/README.md`](training/README.md)).
 
 ![Diagrama de flujo](docs/flujo.png)
 
