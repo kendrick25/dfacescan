@@ -2,7 +2,7 @@
 
 Durante la reorganización (diciembre 2026) se quitaron del árbol de `main` las fotos, videos y pesos pesados.
 Después se limpiaron también las muestras: **ya no queda ninguna foto de estudiantes** en las carpetas de datos
-del sistema (`data/`) ni en las referencias del salón de `experiments/face-recognition/`.
+del sistema (`data/`) ni en las fotos del salón de `experiments/`.
 
 > [!IMPORTANT]
 > Los archivos **NO se borraron del historial de git**. Siguen disponibles en el commit
@@ -13,10 +13,10 @@ del sistema (`data/`) ni en las referencias del salón de `experiments/face-reco
 
 | | Antes | Después |
 |---|---:|---:|
-| Archivos en `main` | 5.770 | ~140 |
+| Archivos en `main` | 5.770 | ~125 |
 | Tamaño del árbol | ~1,2 GB | ~145 MB (casi todo son notebooks con salidas) |
 | Fotos de entrenamiento (`data/faces`) | 4.985 (6 personas) | 0 |
-| Fotos de referencia de estudiantes (`data/ref-standard`, `face-recognition/data/classroom`) | 181 | 0 |
+| Fotos de estudiantes / del salón (`data/ref-standard`, `*/data/classroom`) | 304 | 0 |
 
 ## Imágenes que siguen en el repo
 
@@ -25,7 +25,6 @@ del sistema (`data/`) ni en las referencias del salón de `experiments/face-reco
 | `inference/test/ik.jpeg` | Imagen de prueba para la inferencia |
 | `experiments/face-detection/sampledata/` | 9 fotos grupales tomadas de internet (pruebas de detección) |
 | `experiments/face-detection/minidataset/` | 3 imágenes del dataset etiquetado + `labels.xml` |
-| `experiments/face-detection/minidataset/data/classroom/` | 3 referencias (`ref/thais`) y 9 imágenes/frames del salón (`test/`) |
 | `experiments/face-detection/rnretinaface/test/` | `img2.jpg` y 3 resultados procesados |
 | `experiments/face-recognition/data/scarlett-johansson/` | 6 fotos de una figura pública (pruebas de DeepFace) |
 | `experiments/folders_test/` | `img-prueba/` (3) y `prueba_deepface/img-00.png` |
@@ -43,8 +42,8 @@ carpetas vacías, por eso no aparecen al clonar). Los scripts las crean solos la
 | `face-detection/libs/opencv-data/` | 39 | 41.8 MB | Cascadas de OpenCV (vienen con opencv-python: cv2.data.haarcascades) |
 | `face-detection/libs/weights-retinaface/` | 1 | 0.0 MB | Puntero LFS de RetinaFace (retina-face descarga los pesos solo) |
 | `face-detection/minidataset/` | 58 | 15.2 MB | Imágenes (se conservan 3 en el repo) |
-| `face-detection/minidataset/data/classroom/ref/` | 1 | 2.3 MB | Imágenes (se conservan 3 en el repo) |
-| `face-detection/minidataset/data/classroom/test/` | 110 | 10.1 MB | Imágenes (se conservan 9 en el repo) |
+| `face-detection/minidataset/data/classroom/ref/` | 4 | 11.0 MB | Imágenes (**todas quitadas**) |
+| `face-detection/minidataset/data/classroom/test/` | 119 | 27.7 MB | Imágenes (**todas quitadas**) |
 | `face-detection/minidataset/data/classroom/test/` | 5 | 114.1 MB | Videos del salón |
 | `face-detection/rnretinaface/test/processed-images/` | 7 | 1.0 MB | Imágenes (se conservan 3 en el repo) |
 | `face-detection/sampledata/classroom/` | 26 | 3.1 MB | Imágenes (se conservan 3 en el repo) |
@@ -73,7 +72,7 @@ carpetas vacías, por eso no aparecen al clonar). Los scripts las crean solos la
 | `last_version/model_version/entrenamiento_model/models/` | 2 | 18.1 MB | Intermedio del entrenamiento (se regenera) |
 | `last_version/model_version/models/` | 2 | 0.0 MB | Modelo de relleno (clases class1/class2), no era el entrenado |
 | `last_version/model_version/result/` | 1 | 0.2 MB | Salida generada por los scripts |
-| **Total** | **5636** | **1117 MB** | |
+| **Total** | **5648** | **1143 MB** | |
 
 ## Cómo recuperar algo
 
@@ -107,6 +106,7 @@ git filter-repo --invert-paths `
   --path data/raw `
   --path data/ref-standard `
   --path experiments/face-recognition/data/classroom `
+  --path experiments/face-detection/minidataset/data/classroom `
   --path face-detection/minidataset `
   --path face-detection/testyolov8/model
 git push --force --mirror

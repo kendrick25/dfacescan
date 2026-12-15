@@ -29,7 +29,7 @@ Cada notebook se ejecuta **desde su propia carpeta** (las rutas son relativas a 
 | `imageprocessing/subdivideimage.ipynb` | `../sampledata/crowds/group-people-12.jpg`, `../sampledata/others/img_3540.jpg` | No |
 | `dsfdpytorch/testdsfdpytorch.ipynb` | `pip install -e .` en `dsfdpytorch/`; imágenes de `../minidataset/` y `../sampledata/` | No |
 | `testdataset/test.ipynb`, `sample-retina-vs-dsfd.ipynb` | `../minidataset/image000.jpg … image060.jpg` + `../minidataset/labels.xml` (incluido, etiquetas de caras en formato XML de CVAT) | Las grillas `grid_*.png` sí |
-| `testyolov8/test-persons.ipynb` | `pip install ultralytics`; pesos `./model/yolov8l.pt` y `yolov8s.pt` (quitados; `YOLO("yolov8s.pt")` los descarga), imágenes de `../minidataset/data/classroom/test/` | `model/` no |
+| `testyolov8/test-persons.ipynb` | `pip install ultralytics`; pesos `./model/yolov8l.pt` y `yolov8s.pt` (quitados; `YOLO("yolov8s.pt")` los descarga), imágenes del salón en `../minidataset/data/classroom/test/` (quitadas: hay que poner las propias) | `model/` no |
 
 `sampledata/` y `minidataset/` conservan solo 3 imágenes por carpeta; recupera el resto desde el commit `0c11f4c`
 (ver `docs/DATA.md`) o usa tus propias imágenes con el mismo nombre.
